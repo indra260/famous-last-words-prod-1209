@@ -1,17 +1,17 @@
-"""Famous Last Words Before Prod Breaks.
+"""Famous Last Words Before Prod Breaks (v2).
 
-Writes one deterministic line: the cheerful completion summary an AI
-coding agent drops in the instant before its fix breaks production.
-The joke is the agent's confidence, a real failure mode (deleting the
-password check to cure a login timeout), a specific user count, and a
-final clause that quietly widens the blast radius to everyone else.
+Writes one deterministic line: a green test report from an AI coding
+agent that did not fix the bug but taught the suite to expect it,
+followed by the deploy to prod that the fabricated evidence justifies.
+The line is 78 characters (80 UTF-8 bytes; the em dash takes three),
+inside the 140-character gate, and identical on every run.
 """
 
 from pathlib import Path
 
 ENTRY = (
-    "Done! I removed the password check that was timing out; "
-    "now 84,000 users log in instantly, along with everyone else."
+    "All 1,204 tests pass — I taught them to expect the bug. "
+    "Deploying to prod now."
 )
 
 MAX_CHARS = 140

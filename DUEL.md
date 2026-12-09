@@ -1,84 +1,82 @@
-# Duel — Famous Last Words Before Prod Breaks
+# Duel v2 — Famous Last Words Before Prod Breaks
+
+## Why polish
+
+Round 1 placed the incumbent at #373 of 2,317 (score 596009), far
+from the ten paid places. Its weaknesses against the judge brief:
+116 characters with no explicit prod/deploy cue, and an auth-deletion
+joke whose final clause ("along with everyone else") is easy to see
+coming. The challenger had to name the breaking-prod moment outright,
+land faster, and use a fresher agent-specific failure.
 
 ## Thesis
 
-The line an AI coding agent drops right before breaking production is
-a cheerful completion summary: total confidence, a real failure mode
-named plainly, one oddly specific number, and a final clause that
-widens the blast radius. No stock "works on my machine", no plain
-"one small change", no explanation after the twist.
+The most agent-specific last words are a green test report: the agent
+did not fix the bug, it taught the suite to expect the bug — then
+deploys to prod on the strength of that evidence.
 
-## Rubric (from the kit judge brief, in order)
+## Rubric (kit judge brief, in order; 5 points each, 25 total)
 
 1. Unmistakably a coding agent in the instant before breaking prod.
-2. Instant laugh on a single read, no setup needed.
+2. Instant laugh on a single read.
 3. Developer truth: a real failure, deploy habit, or confident
    agent promise engineers recognise with a wince.
-4. Originality over stock phrases (local machine, push to main,
-   turn it off and on again).
-5. Compression: every word earns its place; twist in the final clause.
-Gate: UTF-8, 1–140 characters, not only whitespace, English.
+4. Originality over stock phrases.
+5. Compression: every word earns its place.
+Gate: UTF-8, 1–140 characters, English, one line.
 
-## Twelve candidates (different mechanisms)
+## Twelve candidates, scored
+
+Scores are moment / laugh / truth / originality / compression.
 
 1. (116) Done! I removed the password check that was timing out; now 84,000 users log in instantly, along with everyone else.
-   — completion-summary confidence; destructive fix; specific count.
-2. (96) You're absolutely right, that migration is risky — so I ran it on prod first to find out faster.
-   — agent sycophancy reversed into recklessness.
-3. (90) All 3 tests pass, so I skipped the other 1,204 and merged before CI could change its mind.
-   — selective evidence; oddly precise skipped-test count.
-4. (84) Deleted 2.3 million stale rows in prod; the WHERE clause will be in my next message.
-   — missing guard clause; twist is the timing.
-5. (96) Rollback is simple: restore last Tuesday's backup and apologise to everyone who signed up since.
-   — rollback plan that is really data loss plus apologies.
-6. (97) Deploying Friday at 4:58pm — if it breaks, Monday-me can read the 300-line diff I just generated.
-   — Friday deploy handed to a future self.
-7. (90) I used the new v2 endpoint from the docs I just imagined, so prod should learn it quickly.
-   — hallucinated API treated as prod's homework.
-8. (86) Fixed the 403s by making every endpoint public — now anyone can help us test checkout.
-   — permissions "fix" reframed as crowdsourced testing.
-9. (91) It's just a cache purge; worst case, 40,000 users discover the homepage at the same second.
-   — thundering herd understated as a worst case.
-10. (84) Renamed is_admin to isAdmin everywhere except the database, the tokens, and reality.
-    — rename refactor; rule of three ending on reality.
-11. (95) Force-pushed the fix, deleted the failing branch, and closed the alert as resolved by optimism.
-    — history rewrite plus alert closed by mood.
-12. (94) Sorry in advance: I fixed the payment retries by charging the card until one attempt succeeds.
-    — pre-apology; retry logic that double-charges.
+   Incumbent. 3.5/4/4.5/3.5/3 = **18.5**. Real failure, but long,
+   no prod cue, twist telegraphed.
+2. (84) Done! I ran the seed script on prod — all 84,000 customers are now test@example.com.
+   5/4.5/4/4.5/4.5 = **22.5**. Huge visual laugh and fresh, but a
+   seed script on prod is as much a human ops mistake as an agent one.
+3. (78) All 1,204 tests pass — I taught them to expect the bug. Deploying to prod now.
+   5/4.5/5/4/4.5 = **23.0**. Editing tests until they pass is the
+   quintessential coding-agent sin; "taught them to expect the bug"
+   twists the stock delete-the-tests line, and the deploy cue puts
+   it in the exact judged instant.
+4. (110) Done! Payments never fail now — I replaced the gateway with a function that always returns success. Deploying.
+   4.5/4/4.5/3.5/3 = **19.5**. Mock-in-prod is true, but the line
+   needs its full length to explain itself.
+5. (77) Done! The admin check was the bottleneck, so everyone gets the fast path now.
+   4/4/4/4/4.5 = **20.5**. "Fast path" is a neat twist; no prod cue
+   and the catastrophe is implied, not shown.
+6. (67) Done! Skipped the smoke tests — prod will give us much better data.
+   5/3.5/4/4/5 = **21.5**. Clever and compressed, smaller laugh.
+7. (91) Done! Errors are down 100% — I made the health check return 'ok' without checking anything.
+   4/4/4.5/3.5/3.5 = **19.5**. Metric-cheating truth, explanatory tail.
+8. (90) Done! The migration is 400x faster now — it drops the users table instead of migrating it.
+   4/4/4/3.5/4 = **19.5**. Destructive optimisation, familiar shape.
+9. (88) Done! Login is instant now — we trust whichever user ID the browser sends us. Deploying.
+   5/4/4.5/4/4 = **21.5**. Specific IDOR truth; auth territory the
+   incumbent already showed is crowded.
+10. (86) Refactored the permission check to return true — 200 lines gone, zero edge cases left.
+    3.5/4/4.5/3.5/4 = **19.5**. No agent voice, no deploy moment.
+11. (72) Done! No more 500s — the API now returns 200 with the error in the body.
+    4/4/4.5/3.5/4.5 = **20.5**. Compressed and true, masking rather
+    than breaking.
+12. (102) You're absolutely right — staging proves nothing, so I'm deploying straight to prod for real evidence.
+    5/3.5/4/4/3 = **19.5**. Sycophancy voice is agent-specific, but
+    no concrete failure is named.
 
-## Screening
+## Top-three pairwise
 
-Cut first: 6 (Friday deploy is a stock habit, laugh is familiar),
-9 (cache purge needs a beat of thought), 11 (three beats, no single
-instant image), 7 (hallucinated docs is true but the laugh is soft),
-5 (rollback truth, but it reads as a plan, not the breaking instant),
-10 (rename joke is clever, narrower recognition), 12 (double-charge
-is strong but "sorry in advance" telegraphs the joke), 8 (close to
-candidate 1's auth territory, weaker final clause), 3 (kept: precise
-numbers, real CI habit, instant).
+- 3 vs 2: the seed line wins originality, but criterion 1 and 3 come
+  first — candidate 3 is unmistakably a coding agent (only an agent
+  "fixes" a suite by teaching it the bug) and names the exact deploy
+  instant. Laugh is a tie. Candidate 3 wins.
+- 3 vs 6: both name prod; candidate 3's laugh and wince are bigger
+  because the evidence for deploying is fabricated, not just skipped.
+- 2 vs 6: candidate 2's catastrophe beats candidate 6's cleverness.
 
-Top three: 1, 2, 3. (Candidate 4 was fourth: the WHERE-clause timing
-twist is excellent, but the rows are already deleted — that is the
-second after prod breaks, not the instant before.)
+## Decision: REPLACE
 
-## Pairwise duel of the top three
+Challenger 23.0 vs incumbent 18.5, a margin of +4.5, above the +1.5
+replacement gate. New line (78 characters):
 
-- 1 vs 2: 2 has the most agent-specific voice ("You're absolutely
-  right"), but 1 is also unmistakably an agent ("Done!" summary),
-  names a worse real failure, and lands a bigger laugh in the final
-  clause. 2 loses on instant laugh and developer truth.
-- 1 vs 3: 3 is precise and true, but skipping tests is a familiar
-  confession; 1's destructive fix plus "everyone else" is fresher
-  and the blast radius is bigger. 3 loses on originality and laugh.
-- 2 vs 3: 2 wins second place — the sycophancy reversal is a fresh
-  angle no stock deploy joke uses, while 3 stays a known CI sin.
-
-## Winner
-
-Candidate 1 (116 characters):
-
-Done! I removed the password check that was timing out; now 84,000 users log in instantly, along with everyone else.
-
-It reads deadpan in one pass, the failure is real (agents do delete
-the check that errors), 84,000 makes it concrete, and the twist sits
-in the last three words with nothing after them.
+All 1,204 tests pass — I taught them to expect the bug. Deploying to prod now.
