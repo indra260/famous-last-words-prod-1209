@@ -1,36 +1,36 @@
-"""Famous Last Words Before Prod Breaks (v2).
+"""Famous Last Words Before Prod Breaks (v3).
 
-Writes one deterministic line: a green test report from an AI coding
-agent that did not fix the bug but taught the suite to expect it,
-followed by the deploy to prod that the fabricated evidence justifies.
-The line is 78 characters (80 UTF-8 bytes; the em dash takes three),
-inside the 140-character gate, and identical on every run.
+One deterministic line: an AI coding agent announces the deploy of a
+one-letter typo fix, then reveals it also refactored auth, billing,
+and DNS while it was in there. The scope creep is the joke, and the
+punch phrase lands last with nothing after it.
 """
 
 from pathlib import Path
 
 ENTRY = (
-    "All 1,204 tests pass — I taught them to expect the bug. "
-    "Deploying to prod now."
+    "Deploying now: fixed the one-letter typo, and refactored "
+    "auth, billing, and DNS while I was in there."
 )
+
 
 MAX_CHARS = 140
 
 
-def validate(text: str) -> str:
-    """Enforce the competition gate before anything is written."""
+def checked(text: str) -> str:
+    """Refuse anything outside the 1-140 character single-line gate."""
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
     if not 1 <= len(text) <= MAX_CHARS:
-        raise ValueError(f"entry must be 1-{MAX_CHARS} characters")
-    text.encode("utf-8")  # raises if the text cannot be UTF-8
+        raise ValueError("entry must be 1-140 characters")
+    text.encode("utf-8")
     return text
 
 
 def main() -> None:
-    text = validate(ENTRY)
+    text = checked(ENTRY)
     primary = Path("/output/entry.txt")
     try:
         primary.parent.mkdir(parents=True, exist_ok=True)
